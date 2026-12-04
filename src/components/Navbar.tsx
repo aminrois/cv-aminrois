@@ -37,9 +37,6 @@ export function Navbar({
           <a href="#capabilities" className="transition hover:text-blue-700 dark:hover:text-blue-400">
             {copy.pillars[lang]}
           </a>
-          <a href="#architecture" className="transition hover:text-blue-700 dark:hover:text-blue-400">
-            {copy.blueprint[lang]}
-          </a>
           <a href="#projects" className="transition hover:text-blue-700 dark:hover:text-blue-400">
             {copy.projects[lang]}
           </a>

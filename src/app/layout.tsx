@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Amin Rois — Full-Stack Developer & Technical Lead",
   description:
-    "Full-Stack Developer & Technical Lead specializing in Web Applications, Business Information Systems (POS, ERP, LMS), and Linux & Cloudflare Hybrid Infrastructure.",
+    "Full-Stack Developer & Technical Lead specializing in Web Applications, Business Information Systems (POS, ERP, LMS), and Cloud & Server Management.",
   keywords: [
     "Amin Rois",
     "Full-Stack Developer",

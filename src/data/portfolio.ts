@@ -1,15 +1,5 @@
 export type Lang = "en" | "id";
 
-export interface BlueprintNode {
-  id: string;
-  label: string;
-  shortLabel: string;
-  layer: { en: string; id: string };
-  tech: string[];
-  summary: { en: string; id: string };
-  decision: { en: string; id: string };
-}
-
 export interface ProjectItem {
   id: string;
   title: string;
@@ -54,7 +44,6 @@ export const PROFILE = {
 export const UI_COPY = {
   nav: {
     pillars: { en: "Capabilities", id: "Kapabilitas" },
-    blueprint: { en: "Architecture", id: "Arsitektur" },
     projects: { en: "Case Studies", id: "Studi Kasus" },
     experience: { en: "Experience", id: "Pengalaman" },
     contact: { en: "Contact", id: "Kontak" },
@@ -71,12 +60,12 @@ export const UI_COPY = {
       id: "Membangun sistem bisnis",
     },
     headlineAccent: {
-      en: "business systems & hybrid infrastructure.",
-      id: "& infrastruktur hybrid yang tangguh.",
+      en: "business systems & cloud infrastructure.",
+      id: "& infrastruktur cloud yang tangguh.",
     },
     description: {
-      en: "6+ years translating complex operational workflows into production web applications, POS/ERP/LMS platforms, and Linux-based hybrid servers—bridging clean software architecture with measurable SEO & digital growth.",
-      id: "6+ tahun menerjemahkan alur bisnis kompleks menjadi aplikasi web produksi, sistem POS/ERP/LMS, dan server hybrid berbasis Linux—menghubungkan arsitektur perangkat lunak yang rapi dengan pertumbuhan SEO & digital marketing yang terukur.",
+      en: "6+ years translating complex operational workflows into production web applications, POS/ERP/LMS platforms, and reliable cloud & server deployments—bridging clean software architecture with measurable SEO & digital growth.",
+      id: "6+ tahun menerjemahkan alur bisnis kompleks menjadi aplikasi web produksi, sistem POS/ERP/LMS, serta pengelolaan cloud & server yang andal—menghubungkan arsitektur perangkat lunak yang rapi dengan pertumbuhan SEO & digital marketing yang terukur.",
     },
     ctaPrimary: { en: "Explore Case Studies", id: "Lihat Studi Kasus" },
     ctaSecondary: { en: "Download CV (PDF)", id: "Unduh CV (PDF)" },
@@ -103,12 +92,12 @@ export const UI_COPY = {
         tags: ["React", "Next.js", "Node.js", "PHP", "PostgreSQL"],
       },
       {
-        title: { en: "Linux & Hybrid Infrastructure", id: "Infrastruktur Linux & Hybrid" },
+        title: { en: "Cloud & Server Management", id: "Cloud & Server Management" },
         desc: {
-          en: "Local-first Linux LAN servers paired with Cloudflare secure remote access—keeping multi-branch operations fast and online even when ISP links fluctuate.",
-          id: "Server lokal Linux berbasis LAN yang dipadukan dengan akses jarak jauh Cloudflare—menjaga operasional tetap cepat dan stabil.",
+          en: "Provisioning, securing, and maintaining Linux servers, Docker containers, Cloudflare routing, and hybrid cloud/on-premise deployments for high availability.",
+          id: "Pengelolaan, pengamanan, dan pemeliharaan server Linux, Docker, Cloudflare, serta deployment cloud maupun on-premise untuk operasional yang stabil dan cepat.",
         },
-        tags: ["Linux Server", "Docker", "Cloudflare", "Local LAN"],
+        tags: ["Linux Server", "Docker", "Cloudflare", "Deployment"],
       },
       {
         title: { en: "Digital Marketing, SEO & Ads", id: "Digital Marketing, SEO & Ads" },
@@ -119,18 +108,6 @@ export const UI_COPY = {
         tags: ["Technical SEO", "Google Ads", "Meta Ads", "Google AdSense"],
       },
     ],
-  },
-  blueprint: {
-    eyebrow: { en: "Interactive Architecture", id: "Arsitektur Interaktif" },
-    title: {
-      en: "Hybrid Infrastructure Blueprint — Kota Baru Mandiri",
-      id: "Blueprint Infrastruktur Hybrid — Kota Baru Mandiri",
-    },
-    subtitle: {
-      en: "Click any node in the system topology below to inspect how local LAN reliability and Cloudflare remote access serve 150–200 daily users across branches and warehouses.",
-      id: "Klik node pada topologi sistem di bawah untuk melihat bagaimana keandalan LAN lokal dan akses jarak jauh Cloudflare melayani 150–200 pengguna harian di berbagai cabang dan gudang.",
-    },
-    decisionLabel: { en: "Engineering Rationale", id: "Keputusan Teknis" },
   },
   projects: {
     eyebrow: { en: "Selected Case Studies", id: "Studi Kasus Pilihan" },
@@ -175,84 +152,6 @@ export const UI_COPY = {
     copied: { en: "Email Copied!", id: "Email Disalin!" },
   },
 };
-
-export const BLUEPRINT_NODES: BlueprintNode[] = [
-  {
-    id: "terminals",
-    label: "POS & Multi-Branch Terminals",
-    shortLabel: "LAN Clients",
-    layer: { en: "Edge / Storefront", id: "Ujung Operasional" },
-    tech: ["React", "Next.js", "Tailwind CSS", "LAN Wi-Fi/Ethernet"],
-    summary: {
-      en: "150–200 active users across cashiers, branches, and warehouses access POS and ERP modules directly over the local area network with near-zero latency.",
-      id: "150–200 pengguna aktif di kasir, cabang, dan gudang mengakses modul POS dan ERP langsung melalui jaringan LAN lokal dengan latensi sangat rendah.",
-    },
-    decision: {
-      en: "Keeping daily transactions on local LAN prevents store slowdowns or downtime when external internet connections fluctuate.",
-      id: "Menjalankan transaksi harian di LAN lokal mencegah kasir melambat atau berhenti saat koneksi internet eksternal terganggu.",
-    },
-  },
-  {
-    id: "linux-server",
-    label: "Local Linux Server",
-    shortLabel: "Linux Host",
-    layer: { en: "On-Premise Compute", id: "Server Lokal" },
-    tech: ["Linux Server", "Docker", "Reverse Proxy", "Systemd"],
-    summary: {
-      en: "Dedicated on-premise Linux server hosting modular application services and managing internal routing across branches and warehouses.",
-      id: "Server Linux on-premise yang menjalankan layanan aplikasi modular serta mengatur routing internal antar cabang dan gudang.",
-    },
-    decision: {
-      en: "Full control over hardware, automated backups, and zero recurring cloud compute bottlenecks for high-frequency local operations.",
-      id: "Kontrol penuh atas hardware, backup otomatis, dan bebas biaya komputasi cloud yang membengkak untuk operasional lokal berfrekuensi tinggi.",
-    },
-  },
-  {
-    id: "app-db",
-    label: "Modular App & PostgreSQL",
-    shortLabel: "Core Engine",
-    layer: { en: "Application & Data", id: "Aplikasi & Basis Data" },
-    tech: ["Node.js", "PHP", "REST API", "PostgreSQL"],
-    summary: {
-      en: "Modular backend services powering tens of thousands of product SKUs, multi-warehouse stock, POS billing, and ERP reporting on PostgreSQL.",
-      id: "Layanan backend modular yang mengelola puluhan ribu SKU produk, stok multi-gudang, transaksi POS, dan pelaporan ERP di atas PostgreSQL.",
-    },
-    decision: {
-      en: "Modular separation allows each business unit (POS, ERP, warehouse, custom tools) to evolve independently while sharing a single source of truth.",
-      id: "Pemisahan modular memungkinkan setiap unit bisnis (POS, ERP, gudang, aplikasi khusus) berkembang mandiri di atas satu sumber data terpadu.",
-    },
-  },
-  {
-    id: "cloudflare",
-    label: "Cloudflare Hybrid Tunnel",
-    shortLabel: "Cloudflare",
-    layer: { en: "Secure Remote Gateway", id: "Gerbang Akses Aman" },
-    tech: ["Cloudflare", "Zero-Port Exposure", "HTTPS/TLS"],
-    summary: {
-      en: "Encrypted outbound tunnel connecting the local Linux server to Cloudflare's edge without exposing raw public IP ports.",
-      id: "Tunnel terenkripsi yang menghubungkan server Linux lokal ke jaringan Cloudflare tanpa membuka port IP publik secara langsung.",
-    },
-    decision: {
-      en: "Eliminates the need for static public IPs or risky router port-forwarding while providing encrypted remote HTTPS access.",
-      id: "Menghilangkan ketergantungan pada IP publik statis atau port-forwarding router yang berisiko, sekaligus menyediakan akses HTTPS terenkripsi.",
-    },
-  },
-  {
-    id: "remote-owner",
-    label: "Remote Management",
-    shortLabel: "Remote Access",
-    layer: { en: "External Access", id: "Akses Jarak Jauh" },
-    tech: ["Next.js", "Responsive Web", "Role-Based Access"],
-    summary: {
-      en: "Management and remote stakeholders monitor cross-branch sales, warehouse stock, and ERP reports securely from anywhere via browser.",
-      id: "Manajemen dan pemilik bisnis dapat memantau penjualan lintas cabang, stok gudang, dan laporan ERP secara aman dari mana saja lewat browser.",
-    },
-    decision: {
-      en: "Delivers the convenience of a cloud SaaS dashboard while preserving on-premise speed and data ownership.",
-      id: "Memberikan kenyamanan dashboard cloud SaaS sambil tetap mempertahankan kecepatan lokal dan kepemilikan penuh atas data.",
-    },
-  },
-];
 
 export const PROJECTS: ProjectItem[] = [
   {

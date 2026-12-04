@@ -27,7 +27,6 @@ import {
   UI_COPY,
 } from "@/data/portfolio";
 import { Navbar } from "./Navbar";
-import { HybridBlueprint } from "./HybridBlueprint";
 import { CaseStudyModal } from "./CaseStudyModal";
 import { CommandPalette } from "./CommandPalette";
 
@@ -206,11 +205,8 @@ export function PortfolioClient() {
         </div>
       </section>
 
-      {/* INTERACTIVE ARCHITECTURE BLUEPRINT */}
-      <HybridBlueprint lang={lang} />
-
       {/* SELECTED CASE STUDIES */}
-      <section id="projects" className="py-16 sm:py-20">
+      <section id="projects" className="border-t border-slate-200/80 bg-slate-50/70 py-16 sm:py-20 dark:border-slate-800/80 dark:bg-slate-900/40">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -332,7 +328,7 @@ export function PortfolioClient() {
       {/* EXPERIENCE & EDUCATION */}
       <section
         id="experience"
-        className="border-t border-slate-200/80 bg-slate-50/70 py-16 sm:py-20 dark:border-slate-800/80 dark:bg-slate-900/40"
+        className="border-t border-slate-200/80 bg-white py-16 sm:py-20 dark:border-slate-800/80 dark:bg-[#090D16]"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-blue-400">
